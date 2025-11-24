@@ -14,7 +14,7 @@ const socialIcons = [
   },
   {
     name: "LinkedIn",
-    href: "#",
+    href: "https://www.linkedin.com/company/weblab-co/",
     icon: (
       <svg
         className="size-6 fill-white"
