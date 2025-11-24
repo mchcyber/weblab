@@ -1,7 +1,7 @@
 const socialIcons = [
   {
     name: "Facebook",
-    href: "#",
+    href: "https://www.facebook.com/people/Weblab/61580975506382/",
     icon: (
       <svg
         className="size-6 fill-white"
