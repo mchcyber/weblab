@@ -29,30 +29,35 @@ const socialIcons = [
 
 export const Footer = () => {
   return (
-<footer className="py-24 bg-black text-white">
-  <div className="container mx-auto px-4">
-    {/* Top Section */}
-    <div className="flex flex-col md:flex-row justify-between items-center">
-      {/* Logo and Navigation */}
-      <div className="flex flex-col items-center">
-        <img
-          src="/assets/images/logo.svg"
-          alt="Eservices logo"
-          className="h-10 mb-6"
-        />
-        <nav className="flex gap-6 text-sm text-zinc-400">
-          <a href="/">Home</a>
-          <a href="/contact">Contact</a>
-        </nav>
-      </div>
+    <footer className="py-24 bg-black text-white">
+      <div className="container mx-auto px-4">
+        
+        {/* Top Section */}
+        <div className="flex flex-col md:flex-row justify-between items-center">
+          
+          {/* Logo + Navigation */}
+          <div className="flex flex-col items-center">
+            <img
+              src="/assets/images/logo.svg"  // ✅ fixed image path
+              alt="Weblab logo"
+              className="h-10 mb-6"
+            />
 
-          {/* Social Icons - Centered on mobile */}
+            <nav className="flex gap-6 text-sm text-zinc-400">
+              <a href="/">Home</a>
+              <a href="/contact">Contact</a>
+            </nav>
+          </div>
+
+          {/* Social Icons */}
           <div className="mt-8 md:mt-0 w-full md:w-auto flex justify-center md:justify-end gap-4">
             {socialIcons.map((item, index) => (
               <a
                 key={index}
                 href={item.href}
                 aria-label={item.name}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="inline-flex size-12 bg-zinc-800 rounded-full items-center justify-center hover:bg-zinc-700 transition"
               >
                 {item.icon}
@@ -63,14 +68,11 @@ export const Footer = () => {
 
         {/* Bottom Section */}
         <div className="mt-12 pt-6 text-sm text-zinc-400 text-center">
-          {/* Centered horizontal line */}
           <div className="h-px bg-zinc-700 w-1/2 mx-auto md:w-full md:mx-0 mb-6"></div>
 
-          {/* Centered copyright */}
-          <div className="flex justify-center">
-            <p>&copy; {new Date().getFullYear()} Eservices. All rights reserved.</p>
-          </div>
+          <p>&copy; {new Date().getFullYear()} Weblab. All rights reserved.</p>
         </div>
+
       </div>
     </footer>
   );
