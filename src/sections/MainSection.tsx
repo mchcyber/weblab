@@ -1,10 +1,12 @@
+import { translator, localizedPath, type Locale } from "../i18n";
 import { useRef } from "react";
 import { Circle } from "../components/Circles";
 import  {CutCornerButton} from "../components/CutCornerButton"
 import { Hexagon } from "../components/Hexagon";
 import { motion , useScroll, useTransform} from "framer-motion";
 
-export const MainSection = () => {
+export const MainSection = ({ lang = "en" }: { lang?: Locale }) => {
+  const t = translator(lang);
       const icosahedronRef = useRef(null);
       const cubeRef = useRef(null); 
       const torusRef = useRef(null); 
@@ -38,14 +40,12 @@ export const MainSection = () => {
 
       return <section className="py-24 md:py-52 overflow-x-clip">
         <div className="container">
-         <p className="uppercase font-extrabold text-center text-zinc-500">We fuel brand growth online</p>       
-         <h1 className="font-heading font-black text-5xl text-center mt-f md:text-6xl lg:text-7xl max-w-3xl mx-auto ">Elevating brands through digital expertise.</h1>
-         <p className="text-center text-xl md:text-2xl mt-6 text-zinc-400 max-w-xl mx-auto">
-           Weblab is a web design and digital marketing agency dedicated to helping brands grow online. We craft effective brand strategies, custom websites, and tailored marketing solutions that drive engagement and conversions. By collaborating closely with our clients, we ensure every project aligns with their brand identity and business goals. Our team combines creative, technical, and marketing expertise to deliver results that last
-        </p>
+         <p className="uppercase font-extrabold text-center text-zinc-500">{t("Websites, branding & digital growth")}</p>       
+         <h1 className="font-heading font-black text-5xl text-center mt-f md:text-6xl lg:text-7xl max-w-3xl mx-auto ">{t("Build your brand. Grow your business online.")}</h1>
+         <p className="text-center text-xl md:text-2xl mt-6 text-zinc-400 max-w-xl mx-auto">{t("We help small businesses launch websites, sell online, and reach more customers. From brand identity and ecommerce stores to advertising and custom apps, we bring the right services together around your goals.")}</p>
         <div className="flex justify-center mt-10 relative z-10">
-          <a href="/contact">
-        <CutCornerButton className="cursor-pointer" >Get in touch</CutCornerButton>
+          <a href={localizedPath(lang, "/contact")}>
+        <CutCornerButton className="cursor-pointer" >{t("Start your project")}</CutCornerButton>
         </a>
         </div>
         <div className="flex justify-center mt-24 ">
@@ -126,7 +126,7 @@ export const MainSection = () => {
             }}
             className="h-3 w-1 bg-fuchsia-500 rounded-full"></motion.div>
              </div>
-            <p className="uppercase text-zinc-500 font-extrabold tracking-wider">Scroll to learn more </p>
+            <p className="uppercase text-zinc-500 font-extrabold tracking-wider">{t("Scroll to learn more")}</p>
           </div>
         </div>
     </section>;

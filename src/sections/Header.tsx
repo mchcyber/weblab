@@ -1,3 +1,5 @@
+import { LanguageSwitcher } from "../components/LanguageSwitcher";
+import { translator, localizedPath, type Locale } from "../i18n";
 import { useEffect, useState } from "react";
 import { CutCornerButton } from "../components/CutCornerButton";
 import { Hexagon } from "../components/Hexagon";
@@ -9,7 +11,8 @@ const navLinks = [
   { title: "Contact", href: "/contact" },
 ];
 
-export const HeaderSection = () => {
+export const HeaderSection = ({ lang = "en", currentPath = "/" }: { lang?: Locale; currentPath?: string }) => {
+  const t = translator(lang);
   const [isOpen, setIsOpen] = useState(false);
 
   useEffect(() => {
@@ -25,17 +28,20 @@ export const HeaderSection = () => {
             <img
               src="/assets/images/logo.svg"
               alt="Logo"
-              className="h-10 w-auto block"
+              className="site-logo h-10 w-auto block"
             />
 
-            <div className="flex gap-4 items-center">
-              <a href="/contact">
-                <CutCornerButton className="hidden md:inline-flex">
-                  Contact Us
-                </CutCornerButton>
+            <div className="flex gap-2 md:gap-4 items-center">
+              <a className="hidden md:inline-flex" href={localizedPath(lang, "/contact")}>
+                <CutCornerButton className="hidden md:inline-flex">{t("Contact Us")}</CutCornerButton>
               </a>
 
-              <div
+              <LanguageSwitcher lang={lang} currentPath={currentPath} navigationOpen={isOpen} />
+              <button
+                type="button"
+                aria-label={t(isOpen ? "Close menu" : "Open menu")}
+                aria-expanded={isOpen}
+                aria-controls="main-navigation"
                 className="size-10 relative"
                 onClick={() => setIsOpen((curr) => !curr)}
               >
@@ -56,7 +62,7 @@ export const HeaderSection = () => {
                     )}
                   ></div>
                 </div>
-              </div>
+              </button>
             </div>
           </div>
         </div>
@@ -82,7 +88,7 @@ export const HeaderSection = () => {
               </div>
 
               <div className="h-full flex justify-center items-center">
-                <nav className="flex flex-col items-center md:gap-16 gap-12">
+                <nav id="main-navigation" className="flex flex-col items-center md:gap-16 gap-12">
                   {navLinks.map(({ title, href }, index) => (
                     <motion.a
                       initial={{ opacity: 0, y: 20 }}
@@ -92,11 +98,11 @@ export const HeaderSection = () => {
                         ease: "linear",
                         delay: 0.25 * index,
                       }}
-                      href={href}
-                      key={title}
+                      href={localizedPath(lang, href)}
+                      key={t(title)}
                     >
                       <span className="lg:text-6xl text-4xl md:text-5xl font-heading font-black text-zinc-500 hover:text-zinc-300 transition duration-300">
-                        {title}
+                        {t(title)}
                       </span>
                     </motion.a>
                   ))}

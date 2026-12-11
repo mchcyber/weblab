@@ -1,0 +1,29 @@
+---
+import DefaultLayout from "../layouts/Default.astro";
+import { HeaderSection } from "../sections/Header";
+import { MainSection} from "../sections/MainSection";
+import { FeaturesCardsSection } from "../sections/FeaturesCards";
+import {FeaturesGrid} from "../sections/FeaturesGrid"
+import {LatestPosts} from "../sections/LatestPosts"
+import { getCollection } from "astro:content";
+import {CallToAction} from "../sections/CallToAction"
+import { Footer } from "../sections/Footer";
+
+const { lang = "en" } = Astro.props;
+const posts = await getCollection("blog");
+const latestPosts = posts.sort((a, b) => {
+  if (a.data.pubDate.valueOf() === b.data.pubDate.valueOf()) return 0;
+  return a.data.pubDate.valueOf() > b.data.pubDate.valueOf() ? -1 : 1;
+}).slice(0,4);
+
+---
+
+<DefaultLayout lang={lang}>
+  
+  <MainSection lang={lang} client:load/>
+  <FeaturesCardsSection lang={lang} client:load/>
+  <FeaturesGrid  lang={lang} client:load/>
+  <LatestPosts latestPosts={latestPosts} lang={lang} client:load/>
+  
+
+</DefaultLayout>

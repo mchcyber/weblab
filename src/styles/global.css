@@ -2,6 +2,41 @@
 @tailwind components;
 @tailwind utilities;
 
+.language-switcher { position: relative; flex-shrink: 0; }
+.language-trigger { min-height: 44px; min-width: 80px; color: #e4e4e7; transition: background-color 160ms; }
+.language-trigger:hover, .language-trigger[aria-expanded="true"] { background-color: rgb(217 70 239 / .3); }
+.language-trigger:focus-visible { outline: 2px solid #f0abfc; outline-offset: 4px; }
+.language-trigger-content { display: flex; align-items: center; justify-content: center; gap: 10px; }
+.language-chevron { width: 16px; height: 16px; transition: transform 160ms; }
+.language-chevron.is-open { transform: rotate(180deg); }
+.language-panel { position: absolute; inset-inline-end: 0; top: calc(100% + 12px); width: 224px; max-width: calc(100vw - 32px); padding: 1px; background: #713479; z-index: 50; clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 0 100%); }
+.language-options { padding: 8px; background: #27272a; clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 0 100%); }
+.language-option { display: flex; align-items: center; gap: 14px; min-height: 48px; padding: 10px 12px; color: #d4d4d8; transition: background-color 160ms, color 160ms; }
+.language-option + .language-option { border-top: 1px solid #3f3f46; }
+.language-option:hover, .language-option:focus-visible { background: #3f3f46; color: #fff; outline: 2px solid #e879f9; outline-offset: -2px; }
+.language-option[aria-current="true"] { background: rgb(217 70 239 / .12); color: #fae8ff; }
+.language-code { width: 22px; color: #e879f9; font: 800 11px/1.4 Inter, sans-serif; letter-spacing: .04em; }
+.language-name { flex: 1; font-size: 16px; font-weight: 700; text-align: left; }
+html[dir="rtl"] .language-name { text-align: right; }
+.language-check { width: 16px; height: 16px; color: #e879f9; }
+@media (prefers-reduced-motion: reduce) { .language-trigger, .language-chevron, .language-option { transition: none; } }
+html[lang="ar"] body,
+html[lang="ar"] .font-heading {
+  font-family: "Noto Sans Arabic", sans-serif;
+  letter-spacing: normal;
+}
+html[lang="ar"] :is(h1, h2, h3) { line-height: 1.45; }
+html[lang="ar"] p { line-height: 1.9; }
+html[dir="rtl"] input[type="email"] { text-align: left; }
+@media (max-width: 767px) {
+  header .site-logo { width: 11rem; max-width: calc(100% - 9rem); object-fit: contain; }
+}
+@media (max-width: 374px) {
+  header .container { padding-inline: .75rem; }
+  html[lang="ar"] .container { padding-inline: 1rem; }
+  html[lang="ar"] h1 { font-size: 2.5rem; }
+}
+
 @layer base {
   body {
     @apply antialiased bg-zinc-900 text-zinc-300 font-body;

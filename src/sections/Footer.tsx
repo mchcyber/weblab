@@ -1,3 +1,4 @@
+import { translator, localizedPath, type Locale } from "../i18n";
 const socialIcons = [
   {
     name: "Facebook",
@@ -27,7 +28,8 @@ const socialIcons = [
   },
 ];
 
-export const Footer = () => {
+export const Footer = ({ lang = "en" }: { lang?: Locale }) => {
+  const t = translator(lang);
   return (
     <footer className="py-24 bg-black text-white">
       <div className="container mx-auto px-4">
@@ -44,8 +46,8 @@ export const Footer = () => {
             />
 
             <nav className="flex gap-6 text-sm text-zinc-400">
-              <a href="/">Home</a>
-              <a href="/contact">Contact</a>
+              <a href={localizedPath(lang, "/")}>{t("Home")}</a>
+              <a href={localizedPath(lang, "/contact")}>{t("Contact")}</a>
             </nav>
           </div>
 
@@ -70,7 +72,7 @@ export const Footer = () => {
         <div className="mt-12 pt-6 text-sm text-zinc-400 text-center">
           <div className="h-px bg-zinc-700 w-1/2 mx-auto md:w-full md:mx-0 mb-6"></div>
 
-          <p>&copy; {new Date().getFullYear()} Weblab. All rights reserved.</p>
+          <p>&copy; {new Date().getFullYear()} Weblab. {t("All rights reserved.")}</p>
         </div>
 
       </div>

@@ -1,16 +1,18 @@
+import { translator, localizedPath, type Locale } from "../i18n";
 import { CutCornerButton } from "../components/CutCornerButton";
 import { useRef, useEffect } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 
 const listItems = [
-  "eCommerce Design & Development",
-  "Custom Web Design",
-  "Responsive Web Design",
-  "UX/UI Web Design",
-  "Website Redesign",
+  "Ecommerce Stores & Payment Setup",
+  "Business Websites",
+  "Campaign Landing Pages",
+  "Booking & Enquiry Integrations",
+  "Website Redesigns",
 ];
 
-export const FeaturesGrid = () => {
+export const FeaturesGrid = ({ lang = "en" }: { lang?: Locale }) => {
+  const t = translator(lang);
   // Refs for scroll targets
   const torusWrapperRef = useRef(null);
   const firstHemisphereRef = useRef(null);
@@ -57,12 +59,8 @@ export const FeaturesGrid = () => {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {/* Text Column */}
             <div className="col-span-2">
-              <h2 className="font-heading font-black text-4xl md:text-5xl">
-                Solutions Designed to Grow Your Brand’s Digital Presence.
-              </h2>
-              <p className="text-xl lg:text-2xl text-zinc-400 mt-8">
-                We’re a full-service web design agency that covers every part of your digital presence. From in-depth research and strategic planning to custom designs and growth-focused digital strategies, we create solutions that expand your reach, attract the right traffic, and keep your audience engaged.
-              </p>
+              <h2 className="font-heading font-black text-4xl md:text-5xl">{t("Websites That Work for Your Business.")}</h2>
+              <p className="text-xl lg:text-2xl text-zinc-400 mt-8">{t("Give customers a clear picture of your business and an easy way to take the next step. We design business websites, ecommerce stores, and landing pages, with mobile-friendly layouts and the features your project needs.")}</p>
 
               <ul className="flex flex-col gap-8 mt-12">
                 {listItems.map((item) => (
@@ -70,14 +68,14 @@ export const FeaturesGrid = () => {
                     <div className="inline-flex flex-shrink-0 justify-center items-center size-8 outline outline-4 -outline-offset-4 outline-fuchsia-500/10 rounded-full">
                       <div className="size-1.5 bg-fuchsia-500 rounded-full"></div>
                     </div>
-                    <span className="text-xl font-bold">{item}</span>
+                    <span className="text-xl font-bold">{t(item)}</span>
                   </li>
                 ))}
               </ul>
 
               <div className="flex gap-8 mt-12">
-                <a href="/contact">
-                  <CutCornerButton>Contact us</CutCornerButton>
+                <a href={localizedPath(lang, "/contact")}>
+                  <CutCornerButton>{t("Contact us")}</CutCornerButton>
                 </a>
               </div>
             </div>
@@ -142,18 +140,14 @@ export const FeaturesGrid = () => {
 
             {/* Right Text Column */}
             <div className="col-span-2">
-              <h2 className="font-heading font-black text-4xl md:text-5xl lg:text-6xl">
-                We Help You Accelerate Growth with Social Media Marketing
-              </h2>
+              <h2 className="font-heading font-black text-4xl md:text-5xl lg:text-6xl">{t("Put Your Business in Front of the Right People")}</h2>
 
               <div className="flex flex-col text-xl text-zinc-400 mt-6 gap-6">
-                <p>
-                  Our marketing firm delivers results-driven digital services, including social media management, paid advertising, email marketing, and more. We handle your presence across platforms like Facebook, Instagram, LinkedIn, Twitter, and Pinterest — creating and running campaigns that attract the right audience, boost engagement, and drive revenue. Let’s take your brand further. Get in touch today.
-                </p>
+                <p>{t("Bring your brand and advertising together around a clear offer. We create consistent brand identities and focused digital campaigns, with creative, tracking, and reporting aligned to your goals. Campaign scope and advertising spend are agreed before work begins.")}</p>
 
                 <div className="flex gap-8 mt-12 text-white">
-                  <a href="/contact">
-                    <CutCornerButton>Contact us</CutCornerButton>
+                  <a href={localizedPath(lang, "/contact")}>
+                    <CutCornerButton>{t("Contact us")}</CutCornerButton>
                   </a>
                 </div>
               </div>

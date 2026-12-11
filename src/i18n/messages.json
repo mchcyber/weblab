@@ -1,0 +1,282 @@
+{
+  "Home": {
+    "fr": "Accueil",
+    "ar": "الرئيسية"
+  },
+  "Contact": {
+    "fr": "Contact",
+    "ar": "تواصل معنا"
+  },
+  "Contact Us": {
+    "fr": "Contactez-nous",
+    "ar": "تواصل معنا"
+  },
+  "Contact us": {
+    "fr": "Contactez-nous",
+    "ar": "تواصل معنا"
+  },
+  "Start your project": {
+    "fr": "Parlons de votre projet",
+    "ar": "ابدأ مشروعك"
+  },
+  "Get in touch": {
+    "fr": "Contactez-nous",
+    "ar": "تواصل معنا"
+  },
+  "Reach out today": {
+    "fr": "Contactez-nous",
+    "ar": "تواصل معنا اليوم"
+  },
+  "Websites, branding & digital growth": {
+    "fr": "Sites web, identité de marque et croissance digitale",
+    "ar": "مواقع إلكترونية وهوية بصرية ونمو رقمي"
+  },
+  "Build your brand. Grow your business online.": {
+    "fr": "Construisez votre marque. Développez votre activité en ligne.",
+    "ar": "ابنِ علامتك التجارية. وطوّر أعمالك عبر الإنترنت."
+  },
+  "We help small businesses launch websites, sell online, and reach more customers. From brand identity and ecommerce stores to advertising and custom apps, we bring the right services together around your goals.": {
+    "fr": "Nous aidons les petites entreprises à créer leur site, à vendre en ligne et à toucher de nouveaux clients. Identité de marque, boutique en ligne, publicité ou application sur mesure : nous réunissons les services adaptés à vos objectifs.",
+    "ar": "نساعد الشركات الصغيرة على إطلاق مواقعها والبيع عبر الإنترنت والوصول إلى عملاء جدد. من الهوية البصرية والمتاجر الإلكترونية إلى الإعلانات والتطبيقات المخصصة، نجمع الخدمات المناسبة لتحقيق أهدافك."
+  },
+  "Scroll to learn more": {
+    "fr": "Découvrez la suite",
+    "ar": "مرّر لاكتشاف المزيد"
+  },
+  "Business Websites & Ecommerce": {
+    "fr": "Sites web et boutiques en ligne",
+    "ar": "مواقع الأعمال والمتاجر الإلكترونية"
+  },
+  "Introduce your business, generate enquiries, or sell products online with a website built around your customers and goals.": {
+    "fr": "Présentez votre entreprise, recevez des demandes et vendez en ligne grâce à un site conçu pour vos clients et vos objectifs.",
+    "ar": "عرّف بعملك، واستقبل استفسارات العملاء، أو بع منتجاتك عبر الإنترنت بموقع مصمم لعملائك وأهدافك."
+  },
+  "Custom App Development": {
+    "fr": "Applications sur mesure",
+    "ar": "تطوير تطبيقات مخصصة"
+  },
+  "Turn a customer need or business workflow into an app, from feature planning and interface design to development and testing.": {
+    "fr": "Transformez un besoin client ou un processus métier en application, de la définition des fonctionnalités au design, au développement et aux tests.",
+    "ar": "حوّل احتياجات عملائك أو إجراءات عملك إلى تطبيق، بدءًا من تخطيط الميزات وتصميم الواجهات وصولًا إلى التطوير والاختبار."
+  },
+  "Brand Identity": {
+    "fr": "Identité de marque",
+    "ar": "الهوية البصرية"
+  },
+  "Build a recognisable identity with a logo, colours, typography, and brand assets that work together across your business.": {
+    "fr": "Créez une identité reconnaissable avec un logo, des couleurs, des typographies et des supports visuels cohérents.",
+    "ar": "ابنِ هوية مميزة بشعار وألوان وخطوط وعناصر بصرية متناسقة في جميع جوانب عملك."
+  },
+  "Digital Advertising": {
+    "fr": "Publicité digitale",
+    "ar": "الإعلانات الرقمية"
+  },
+  "Reach potential customers with focused campaigns, ad creative, conversion tracking, and ongoing optimisation.": {
+    "fr": "Touchez vos futurs clients grâce à des campagnes ciblées, des créations publicitaires, un suivi des conversions et une optimisation continue.",
+    "ar": "صِل إلى عملائك المحتملين بحملات مركّزة وتصاميم إعلانية وتتبع للتحويلات وتحسين مستمر."
+  },
+  "The Right Services for": {
+    "fr": "Les bons services pour",
+    "ar": "الخدمات المناسبة"
+  },
+  "Your Next Step": {
+    "fr": "votre prochaine étape",
+    "ar": "لخطوتك القادمة"
+  },
+  "Websites That Work for Your Business.": {
+    "fr": "Un site web au service de votre activité.",
+    "ar": "مواقع إلكترونية تخدم أعمالك."
+  },
+  "Give customers a clear picture of your business and an easy way to take the next step. We design business websites, ecommerce stores, and landing pages, with mobile-friendly layouts and the features your project needs.": {
+    "fr": "Présentez clairement votre entreprise et facilitez le passage à l’action. Nous concevons des sites vitrines, des boutiques en ligne et des pages de destination adaptés au mobile et aux besoins de votre projet.",
+    "ar": "قدّم لعملائك صورة واضحة عن نشاطك وسهّل عليهم اتخاذ الخطوة التالية. نصمم مواقع أعمال ومتاجر إلكترونية وصفحات هبوط متوافقة مع الجوال وبالميزات التي يحتاجها مشروعك."
+  },
+  "Ecommerce Stores & Payment Setup": {
+    "fr": "Boutiques en ligne et configuration des paiements",
+    "ar": "متاجر إلكترونية وإعداد وسائل الدفع"
+  },
+  "Business Websites": {
+    "fr": "Sites vitrines",
+    "ar": "مواقع الشركات"
+  },
+  "Campaign Landing Pages": {
+    "fr": "Pages de destination pour vos campagnes",
+    "ar": "صفحات هبوط للحملات"
+  },
+  "Booking & Enquiry Integrations": {
+    "fr": "Intégration des réservations et formulaires",
+    "ar": "دمج الحجوزات ونماذج الاستفسار"
+  },
+  "Website Redesigns": {
+    "fr": "Refonte de sites web",
+    "ar": "إعادة تصميم المواقع"
+  },
+  "Put Your Business in Front of the Right People": {
+    "fr": "Faites connaître votre entreprise aux bonnes personnes",
+    "ar": "أوصل أعمالك إلى الجمهور المناسب"
+  },
+  "Bring your brand and advertising together around a clear offer. We create consistent brand identities and focused digital campaigns, with creative, tracking, and reporting aligned to your goals. Campaign scope and advertising spend are agreed before work begins.": {
+    "fr": "Associez votre marque et votre publicité autour d’une offre claire. Nous créons des identités cohérentes et des campagnes ciblées, avec des créations, un suivi et des rapports adaptés à vos objectifs. Le périmètre et le budget publicitaire sont définis avant le lancement.",
+    "ar": "اجمع هويتك البصرية وإعلاناتك حول عرض واضح. نصنع هويات متناسقة وحملات رقمية مركّزة، مع تصاميم وتتبع وتقارير تتوافق مع أهدافك. نتفق على نطاق الحملة وميزانيتها الإعلانية قبل بدء العمل."
+  },
+  "From Your First Idea to Launch": {
+    "fr": "De votre première idée au lancement",
+    "ar": "من فكرتك الأولى إلى الإطلاق"
+  },
+  "A clear process keeps your project moving. We agree on the goals, deliverables, timeline, and cost, then work with you through design, development, and launch.": {
+    "fr": "Un processus clair fait avancer votre projet. Nous définissons les objectifs, les livrables, les délais et le coût, puis vous accompagnons du design au développement et au lancement.",
+    "ar": "خطوات واضحة تدفع مشروعك إلى الأمام. نتفق على الأهداف والمخرجات والجدول الزمني والتكلفة، ثم نعمل معك خلال مراحل التصميم والتطوير والإطلاق."
+  },
+  "Web Strategy": {
+    "fr": "Stratégie web",
+    "ar": "استراتيجية الموقع"
+  },
+  "Creative Design": {
+    "fr": "Design créatif",
+    "ar": "التصميم الإبداعي"
+  },
+  "Responsive Development": {
+    "fr": "Développement responsive",
+    "ar": "التطوير المتجاوب"
+  },
+  "Quality Assurance": {
+    "fr": "Assurance qualité",
+    "ar": "ضمان الجودة"
+  },
+  "Technology": {
+    "fr": "Technologie",
+    "ar": "التقنية"
+  },
+  "Design": {
+    "fr": "Design",
+    "ar": "التصميم"
+  },
+  "Responsive": {
+    "fr": "Responsive",
+    "ar": "التجاوب"
+  },
+  "Quality": {
+    "fr": "Qualité",
+    "ar": "الجودة"
+  },
+  "We learn about your business, audience, and goals, then agree on the pages, features, timeline, and scope of your website.": {
+    "fr": "Nous découvrons votre activité, votre public et vos objectifs, puis définissons les pages, les fonctionnalités, les délais et le périmètre du site.",
+    "ar": "نتعرّف على نشاطك وجمهورك وأهدافك، ثم نتفق على صفحات الموقع وميزاته وجدوله الزمني ونطاق العمل."
+  },
+  "We shape the look and feel of your website around your brand, with clear page layouts and a customer journey you can review before development.": {
+    "fr": "Nous concevons un site fidèle à votre marque, avec des pages claires et un parcours client que vous validez avant le développement.",
+    "ar": "نصمم مظهر موقعك بما يتناسب مع هويتك، مع صفحات واضحة ورحلة عميل يمكنك مراجعتها قبل التطوير."
+  },
+  "We build your website to work across desktop, tablet, and mobile, connecting the forms, booking tools, or store features agreed for your project.": {
+    "fr": "Nous développons votre site pour ordinateur, tablette et mobile, en intégrant les formulaires, outils de réservation ou fonctions e-commerce convenus.",
+    "ar": "نبني موقعك ليعمل على الحاسوب والجهاز اللوحي والجوال، ونربط النماذج وأدوات الحجز أو ميزات المتجر المتفق عليها."
+  },
+  "We test key pages, links, forms, and agreed features across relevant devices, then prepare your website for launch and handover.": {
+    "fr": "Nous testons les pages, liens, formulaires et fonctionnalités convenus sur les appareils concernés, puis préparons le lancement et la livraison du site.",
+    "ar": "نختبر الصفحات والروابط والنماذج والميزات المتفق عليها على الأجهزة المناسبة، ثم نجهّز موقعك للإطلاق والتسليم."
+  },
+  "Let’s Build Your": {
+    "fr": "Construisons ensemble",
+    "ar": "لنبنِ معًا"
+  },
+  "Next Step": {
+    "fr": "votre prochaine étape",
+    "ar": "خطوتك القادمة"
+  },
+  "Tell us about your business and what you want to create or improve. We’ll help you choose the right services and define a clear project.": {
+    "fr": "Parlez-nous de votre activité et de ce que vous souhaitez créer ou améliorer. Nous vous aiderons à choisir les bons services et à définir votre projet.",
+    "ar": "أخبرنا عن عملك وما تريد إنشاءه أو تحسينه. سنساعدك على اختيار الخدمات المناسبة وتحديد مشروع واضح."
+  },
+  "All rights reserved.": {
+    "fr": "Tous droits réservés.",
+    "ar": "جميع الحقوق محفوظة."
+  },
+  "Tell Us What You’re Building": {
+    "fr": "Parlez-nous de votre projet",
+    "ar": "أخبرنا عن مشروعك"
+  },
+  "Need a website, online store, brand identity, advertising campaign, or app? Tell us about your business and what you want to achieve. We’ll get in touch to discuss the right next step.": {
+    "fr": "Besoin d’un site web, d’une boutique en ligne, d’une identité de marque, d’une campagne ou d’une application ? Présentez-nous votre activité et vos objectifs. Nous vous contacterons pour définir la suite.",
+    "ar": "هل تحتاج إلى موقع أو متجر إلكتروني أو هوية بصرية أو حملة إعلانية أو تطبيق؟ أخبرنا عن عملك وما تريد تحقيقه. سنتواصل معك لمناقشة الخطوة المناسبة."
+  },
+  "Let’s Talk About Your Project": {
+    "fr": "Parlons de votre projet",
+    "ar": "لنتحدث عن مشروعك"
+  },
+  "Name": {
+    "fr": "Nom",
+    "ar": "الاسم"
+  },
+  "Email": {
+    "fr": "E-mail",
+    "ar": "البريد الإلكتروني"
+  },
+  "Message": {
+    "fr": "Message",
+    "ar": "الرسالة"
+  },
+  "Send Message": {
+    "fr": "Envoyer le message",
+    "ar": "إرسال الرسالة"
+  },
+  "Open Email Draft": {
+    "fr": "Préparer un e-mail",
+    "ar": "فتح مسودة بريد"
+  },
+  "We’ll use your details to respond to your enquiry.": {
+    "fr": "Nous utiliserons vos coordonnées pour répondre à votre demande.",
+    "ar": "سنستخدم بياناتك للرد على استفسارك."
+  },
+  "Opens your email app with your project details. Review the draft and send it from there.": {
+    "fr": "Ouvre votre messagerie avec les détails du projet. Vérifiez le brouillon, puis envoyez-le.",
+    "ar": "يفتح تطبيق البريد مع تفاصيل مشروعك. راجع المسودة وأرسلها من هناك."
+  },
+  "Sending…": {
+    "fr": "Envoi en cours…",
+    "ar": "جارٍ الإرسال…"
+  },
+  "Too many attempts. Please wait a moment and try again, or email info@weblabbio.com.": {
+    "fr": "Trop de tentatives. Patientez puis réessayez, ou écrivez à info@weblabbio.com.",
+    "ar": "محاولات كثيرة. انتظر قليلًا ثم حاول مجددًا، أو راسل info@weblabbio.com."
+  },
+  "Your message could not be sent. Your details are still here. Please try again or email info@weblabbio.com.": {
+    "fr": "Le message n’a pas pu être envoyé. Vos informations sont conservées. Réessayez ou écrivez à info@weblabbio.com.",
+    "ar": "تعذّر إرسال رسالتك. ما زالت بياناتك محفوظة هنا. حاول مجددًا أو راسل info@weblabbio.com."
+  },
+  "Thank you. Your message has been submitted. We’ll get in touch about your project.": {
+    "fr": "Merci. Votre message a bien été envoyé. Nous vous contacterons au sujet de votre projet.",
+    "ar": "شكرًا لك. تم إرسال رسالتك. سنتواصل معك بشأن مشروعك."
+  },
+  "We couldn’t confirm your submission. Your details are still here. Please check your connection or email info@weblabbio.com.": {
+    "fr": "Nous n’avons pas pu confirmer l’envoi. Vos informations sont conservées. Vérifiez votre connexion ou écrivez à info@weblabbio.com.",
+    "ar": "لم نتمكن من تأكيد الإرسال. ما زالت بياناتك محفوظة هنا. تحقق من اتصالك أو راسل info@weblabbio.com."
+  },
+  "Send the draft in your email app to complete your enquiry. If it does not open, email info@weblabbio.com directly.": {
+    "fr": "Envoyez le brouillon depuis votre messagerie. Si elle ne s’ouvre pas, écrivez directement à info@weblabbio.com.",
+    "ar": "أرسل المسودة من تطبيق البريد لإكمال استفسارك. إذا لم يفتح التطبيق، راسل info@weblabbio.com مباشرة."
+  },
+  "Email us directly or send us a message below.": {
+    "fr": "Écrivez-nous directement ou envoyez un message ci-dessous.",
+    "ar": "راسلنا مباشرة عبر البريد أو أرسل رسالة أدناه."
+  },
+  "Language": {
+    "fr": "Langue",
+    "ar": "اللغة"
+  },
+  "Open menu": {
+    "fr": "Ouvrir le menu",
+    "ar": "فتح القائمة"
+  },
+  "Close menu": {
+    "fr": "Fermer le menu",
+    "ar": "إغلاق القائمة"
+  },
+  "Weblab | Digital Marketing & Web Design Agency": {
+    "fr": "Weblab | Agence de création web et marketing digital",
+    "ar": "Weblab | وكالة تصميم المواقع والتسويق الرقمي"
+  },
+  "Websites, ecommerce, branding, advertising, and custom apps for small businesses.": {
+    "fr": "Sites web, e-commerce, identité de marque, publicité et applications sur mesure pour les petites entreprises.",
+    "ar": "مواقع ومتاجر إلكترونية وهوية بصرية وإعلانات وتطبيقات مخصصة للشركات الصغيرة."
+  }
+}

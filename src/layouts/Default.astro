@@ -3,31 +3,38 @@ import { CallToAction } from "../sections/CallToAction";
 import { Footer } from "../sections/Footer";
 import { HeaderSection } from "../sections/Header";
 import "../styles/global.css";
+import { getLocale, translator, localizedPath, locales } from "../i18n";
+const lang = getLocale(Astro.props.lang);
+const t = translator(lang);
+const currentPath = Astro.url.pathname.replace(/^\/(fr|ar)(?=\/|$)/, '') || '/';
 
 // Get the current path
-const showCallToAction = Astro.url.pathname === "/";
+const showCallToAction = currentPath === "/";
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={lang} dir={lang === "ar" ? "rtl" : "ltr"}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Weblab | Digital Marketing & Web Design Agency</title>
+    <title>{t("Weblab | Digital Marketing & Web Design Agency")}</title>
+    <meta name="description" content={t("Websites, ecommerce, branding, advertising, and custom apps for small businesses.")} />
+    {['/', '/contact', '/contact/'].includes(currentPath) && locales.map(locale => <link rel="alternate" hreflang={locale} href={new URL(localizedPath(locale, currentPath), 'https://weblabbio.com')} />)}
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    {lang === 'ar' && <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;500;700;800;900&display=swap" rel="stylesheet" />}
     <link
       href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Karla:ital,wght@0,200..800;1,200..800&display=swap"
       rel="stylesheet"
     />
   </head>
   <body>
-    <HeaderSection client:load />
+    <HeaderSection lang={lang} currentPath={currentPath} client:load />
     
     <slot />
     
-    {showCallToAction && <CallToAction client:load />}
+    {showCallToAction && <CallToAction lang={lang} client:load />}
     
-    <Footer client:load />
+    <Footer lang={lang} client:load />
   </body>
 </html>

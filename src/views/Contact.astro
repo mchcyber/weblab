@@ -1,0 +1,123 @@
+---
+import { translator, getLocale } from "../i18n";
+const lang = getLocale(Astro.props.lang);
+const t = translator(lang);
+import InteriorHero from "../components/InteriorHero.astro";
+import Default from "../layouts/Default.astro";
+import InteriorContent from "../components/InteriorContent.astro";
+import { CutCornerButton } from "../components/CutCornerButton";
+import Input from "../components/Input.astro";
+import Textarea from "../components/Textarea.astro";
+const endpoint = import.meta.env.PUBLIC_FORMSPREE_ENDPOINT?.trim() || "https://formspree.io/f/xljbgnne";
+if (endpoint && !/^https:\/\/formspree\.io\/f\/[a-zA-Z0-9]+$/.test(endpoint)) {
+  throw new Error("PUBLIC_FORMSPREE_ENDPOINT must be a Formspree form URL: https://formspree.io/f/your-form-id");
+}
+---
+
+<Default lang={lang}>
+<InteriorHero>
+   <p class="uppercase font-extrabold text-center text-zinc-500 tracking-wider">{t("Get in touch")}</p>
+    <h1 class="font-heading font-black text-5xl md:text-6xl lg:text-7xl text-center mt-4" >{t("Tell Us What You’re Building")}</h1>
+    <p class="text-center  text-xl md:text-2xl mt-6 max-w-xl mx-auto text-zinc-400 ">{t("Need a website, online store, brand identity, advertising campaign, or app? Tell us about your business and what you want to achieve. We’ll get in touch to discuss the right next step.")}</p>
+</InteriorHero>
+<InteriorContent >
+ <div id="contact-section" class="max-w-xl mx-auto">
+    <h2 class="font-heading font-black text-3xl">{t("Let’s Talk About Your Project")}</h2>
+    <p class="mt-4 text-zinc-400">{t("Email us directly or send us a message below.")} <a href="mailto:info@weblabbio.com" dir="ltr" class="underline">info@weblabbio.com</a></p>
+    <form id="contact-form" class="flex flex-col  mt-8" action={endpoint || "mailto:info@weblabbio.com"} method={endpoint ? "post" : "get"} data-endpoint={endpoint}>
+        <label for="name">{t("Name")}</label>
+        <Input type="text" name="name" id="name" class="mt-1" required autocomplete="name" maxlength="120"/>
+        <label class="mt-4" for="email">{t("Email")}</label>
+        <Input type="email" name="email" id="email" dir="ltr" class="mt-1" required autocomplete="email" maxlength="254"/>
+        <label class="mt-4" for="message" >{t("Message")}</label>
+        <Textarea name="message" id="message" class="mt-1" required maxlength="5000" />
+        <input type="hidden" name="_subject" value="New Weblab project enquiry" />
+        <CutCornerButton type="submit" className="mt-4">{endpoint ? t("Send Message") : t("Open Email Draft")}</CutCornerButton>
+        <p class="text-zinc-400 mt-4">{endpoint ? t("We’ll use your details to respond to your enquiry.") : t("Opens your email app with your project details. Review the draft and send it from there.")}</p>
+        <p id="form-status" class="text-zinc-400 mt-4" role="status"></p>
+    </form>
+ </div>
+</InteriorContent>
+</Default>
+<script>
+ import { translator, getLocale } from "../i18n";
+ const t = translator(getLocale(document.documentElement.lang));
+
+ const form = document.querySelector<HTMLFormElement>('#contact-form')!;
+ const scrollToForm = () => {
+   // Preserve the browser's position when returning with Back or Forward.
+   const navigation = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined;
+   if (navigation?.type === 'back_forward' || window.location.hash) return;
+   const section = document.querySelector<HTMLElement>('#contact-section')!;
+   const headerHeight = document.querySelector('header')?.getBoundingClientRect().height || 0;
+   const start = window.scrollY;
+   const target = Math.min(
+     section.getBoundingClientRect().top + start - headerHeight - 24,
+     document.documentElement.scrollHeight - window.innerHeight,
+   );
+   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+     window.scrollTo(0, Math.max(0, target));
+     return;
+   }
+   const controller = new AbortController();
+   let frame = 0;
+   const cancel = () => { cancelAnimationFrame(frame); controller.abort(); };
+   for (const event of ['wheel', 'touchstart', 'pointerdown', 'keydown']) {
+     window.addEventListener(event, cancel, { passive: true, signal: controller.signal });
+   }
+   const started = performance.now();
+   const animate = (now: number) => {
+     const progress = Math.min((now - started) / 1500, 1);
+     const eased = progress < 0.5 ? 4 * progress ** 3 : 1 - (-2 * progress + 2) ** 3 / 2;
+     window.scrollTo(0, start + (Math.max(0, target) - start) * eased);
+     if (progress < 1) frame = requestAnimationFrame(animate);
+     else controller.abort();
+   };
+   frame = requestAnimationFrame(animate);
+ };
+ // Wait for the page and fonts so the destination stays aligned with the form.
+ const readyToScroll = () => {
+   void Promise.race([document.fonts.ready, new Promise(resolve => setTimeout(resolve, 1000))])
+     .then(() => { if (window.scrollY < 10) scrollToForm(); });
+ };
+ if (document.readyState === 'complete') readyToScroll();
+ else window.addEventListener('load', readyToScroll, { once: true });
+ form.addEventListener('submit', async event => {
+   event.preventDefault();
+   const button = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+   const label = button.querySelector('span')!;
+   const status = document.querySelector('#form-status')!;
+   if (button.disabled) return;
+   const data = new FormData(form);
+   if (form.dataset.endpoint) {
+     button.disabled = true;
+     form.setAttribute('aria-busy', 'true');
+     label.textContent = t("Sending…");
+     status.textContent = '';
+     try {
+       const response = await fetch(form.dataset.endpoint, {
+         method: 'POST', body: data, headers: { Accept: 'application/json' },
+         signal: AbortSignal.timeout(20000),
+       });
+       if (!response.ok) {
+         status.textContent = response.status === 429
+           ? t("Too many attempts. Please wait a moment and try again, or email info@weblabbio.com.")
+           : t("Your message could not be sent. Your details are still here. Please try again or email info@weblabbio.com.");
+         return;
+       }
+       form.reset();
+       status.textContent = t("Thank you. Your message has been submitted. We’ll get in touch about your project.");
+     } catch {
+       status.textContent = t("We couldn’t confirm your submission. Your details are still here. Please check your connection or email info@weblabbio.com.");
+     } finally {
+       button.disabled = false;
+       form.removeAttribute('aria-busy');
+       label.textContent = t("Send Message");
+     }
+     return;
+   }
+   const body = `Name: ${data.get('name')}\nEmail: ${data.get('email')}\n\n${data.get('message')}`;
+   window.location.href = 'mailto:info@weblabbio.com?subject=Weblab%20project%20enquiry&body=' + encodeURIComponent(body);
+   document.querySelector('#form-status')!.textContent = t("Send the draft in your email app to complete your enquiry. If it does not open, email info@weblabbio.com directly.");
+ });
+</script>
